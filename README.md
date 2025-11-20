@@ -1,14 +1,21 @@
 # VIDEX – General Deepfake Detector
 
-A Streamlit-based web application for detecting deepfake videos using advanced computer vision techniques. This detector analyzes video frames without requiring facial recognition, making it suitable for detecting various types of manipulated content.
+A comprehensive deepfake detection system with **three different modes** of operation. VIDEX analyzes video frames without requiring facial recognition, making it suitable for detecting various types of AI-generated and manipulated content.
 
-## Features
+## 🎯 **Three Operation Modes**
 
-- **No Face Required**: Unlike traditional deepfake detectors, VIDEX works on any video content
-- **Real-time Analysis**: Upload and analyze videos instantly through a web interface
-- **Comprehensive Scoring**: Provides detailed VIDEX scores with confidence levels
-- **Customizable Parameters**: Adjust frame sampling and analysis depth
-- **Visual Feedback**: Clear classification with color-coded results
+### 1. **📁 Manual Upload Mode** - Traditional file upload
+### 2. **🔗 YouTube Analysis Mode** - Direct YouTube URL analysis  
+### 3. **🌐 Browser Extension Mode** - Real-time browser analysis
+
+## ✨ **Features**
+
+- **🎭 No Face Required**: Works on any video content, not just faces
+- **🤖 AI Detection**: Specifically tuned to detect AI-generated content (Sora, Runway, etc.)
+- **⚡ Real-time Analysis**: Multiple analysis methods for different use cases
+- **📊 Detailed Scoring**: Component-wise analysis with confidence levels
+- **🎨 Visual Indicators**: Color-coded results and artifact detection
+- **🔧 Customizable**: Adjustable parameters for different scenarios
 
 ## How It Works
 
@@ -55,40 +62,97 @@ The VIDEX algorithm analyzes video frames using:
    pip install -r requirements.txt
    ```
 
-## Usage
+## 🚀 **Usage Instructions**
 
-### Running the Application
+### **Mode 1: 📁 Manual Upload (Traditional)**
 
-1. **Start the Streamlit server**
+**For analyzing locally downloaded videos**
+
+1. **Start the manual upload interface**:
    ```bash
    streamlit run app.py
    ```
+   
+2. **Access the application**:
+   - Opens automatically at `http://localhost:8501`
+   - Upload your video file (MP4, AVI, MOV supported)
 
-2. **Open your web browser**
-   - The application will automatically open at `http://localhost:8501`
-   - If it doesn't open automatically, navigate to the URL manually
+3. **Configure parameters**:
+   - **Frame Step**: 3-15 (lower = more accurate, slower)
+   - **Max Frames**: 100-500 (higher = more thorough)
 
-### Using the Detector
+4. **Analyze and get results**:
+   - **< 0.25**: ✅ Likely Real 
+   - **0.25 - 0.5**: ⚠️ Uncertain
+   - **> 0.5**: 🚨 Likely AI/Fake
 
-1. **Upload a Video**
-   - Click "Browse files" or drag and drop your video
-   - Supported formats: MP4, AVI, MOV
+---
 
-2. **Configure Analysis Parameters**
-   - **Frame Step**: Controls sampling rate (3-15, default: 5)
-     - Lower values = more frames analyzed = higher accuracy but slower processing
-   - **Max Frames**: Maximum number of frames to analyze (100-500, default: 300)
-     - Higher values = more thorough analysis but longer processing time
+### **Mode 2: 🔗 YouTube Analysis (Enhanced)**
 
-3. **Run Analysis**
-   - Click "Analyze" to start the detection process
-   - Wait for frame extraction and VIDEX computation to complete
+**For analyzing YouTube videos directly via URL**
 
-4. **Interpret Results**
-   - **VIDEX Score**: Ranges from 0.0 to 1.0
-     - **< 0.3**: Likely Real (Green) ✅
-     - **0.3 - 0.6**: Uncertain (Yellow) ⚠️
-     - **> 0.6**: Likely Fake (Red) ❌
+1. **Start the YouTube analysis interface**:
+   ```bash
+   .\run_enhanced_app.bat
+   ```
+   *OR manually:*
+   ```bash
+   streamlit run autoDownload_app.py
+   ```
+
+2. **Analyze YouTube videos**:
+   - Paste any YouTube URL (regular videos or Shorts)
+   - Set analysis duration (5-30 seconds)
+   - Automatic robust download with multiple strategies
+   - Enhanced AI detection with artifact analysis
+
+3. **Features**:
+   - ✅ **Robust Download**: Multiple fallback strategies for difficult videos
+   - ✅ **Smart Frame Extraction**: Automatic retry with different parameters
+   - ✅ **Enhanced AI Detection**: Improved scoring for AI-generated content
+   - ✅ **Detailed Analysis**: Component breakdown with visual indicators
+
+---
+
+### **Mode 3: 🌐 Browser Extension (Real-time)**
+
+**For real-time analysis while browsing social media**
+
+#### **Installation:**
+
+1. **Start the API server**:
+   ```bash
+   .\start_api_fixed.bat
+   ```
+   *OR manually:*
+   ```bash
+   uvicorn api_videx:app --host 0.0.0.0 --port 8001 --reload
+   ```
+
+2. **Install Chrome Extension**:
+   - Open Chrome and go to `chrome://extensions/`
+   - Enable "Developer mode" (top-right toggle)
+   - Click "Load unpacked"
+   - Select the `chrome_extension_videx` folder
+   - Pin the VIDEX extension to your toolbar
+
+#### **Usage:**
+
+1. **Navigate to supported platforms**:
+   - YouTube (videos and Shorts)
+   - TikTok, Instagram, Twitter/X, Facebook
+   
+2. **Analyze videos**:
+   - Click the VIDEX extension icon
+   - Click "Analyze Video" when on a video page
+   - Get real-time results with confidence indicators
+
+3. **Features**:
+   - ✅ **Instant Analysis**: No need to download videos
+   - ✅ **Platform Integration**: Works across multiple social media sites
+   - ✅ **Confidence Scoring**: High/Medium/Low confidence levels
+   - ✅ **AI Artifact Detection**: Specific indicators for different AI generation methods
 
 ## Technical Details
 
@@ -105,15 +169,35 @@ The VIDEX algorithm analyzes video frames using:
 - **Memory Usage**: Scales with number of frames and video resolution
 - **Accuracy**: Higher with more frames but requires more computational resources
 
-## File Structure
+## 📁 **Project Structure**
 
 ```
 Fake-video detector/
-├── app.py              # Main Streamlit application
-├── utils.py            # Core detection algorithms and utilities
-├── requirements.txt    # Python dependencies
-├── README.md          # This file
-└── myenv/             # Virtual environment (if created)
+├── 📱 MANUAL UPLOAD MODE
+│   ├── app.py                    # Traditional upload interface
+│   └── utils.py                  # Basic detection utilities
+│
+├── 🔗 YOUTUBE ANALYSIS MODE  
+│   ├── autoDownload_app.py       # Enhanced YouTube analysis
+│   ├── videx_utils_parallel.py   # Advanced VIDEX algorithms
+│   └── run_enhanced_app.bat      # Easy startup script
+│
+├── 🌐 BROWSER EXTENSION MODE
+│   ├── api_videx.py              # FastAPI backend server
+│   ├── start_api_fixed.bat       # API server startup
+│   └── chrome_extension_videx/   # Chrome extension files
+│       ├── manifest.json         # Extension configuration
+│       ├── popup.html           # Extension UI
+│       └── popup.js             # Extension logic
+│
+├── 🔧 UTILITIES & TESTING
+│   ├── test_download.py          # Download testing script
+│   ├── test_improved_videx.py    # Algorithm testing
+│   └── requirements.txt          # Python dependencies
+│
+└── 📝 DOCUMENTATION
+    ├── README.md                 # This file
+    └── .gitignore               # Git ignore rules
 ```
 
 ## Dependencies
@@ -125,32 +209,99 @@ Fake-video detector/
 - **pywavelets**: Wavelet transform library
 - **matplotlib**: Plotting and visualization
 
-## Troubleshooting
+## 🛠️ **Troubleshooting**
 
-### Common Issues
+### **Common Issues by Mode**
 
+#### **📁 Manual Upload Mode:**
 1. **Module not found errors**
-   - Ensure virtual environment is activated
-   - Reinstall requirements: `pip install -r requirements.txt`
+   - Activate virtual environment: `myenv\Scripts\activate`
+   - Reinstall: `pip install -r requirements.txt`
 
 2. **Video upload fails**
-   - Check file format (MP4, AVI, MOV supported)
-   - Ensure file size is reasonable (< 100MB recommended)
+   - Supported formats: MP4, AVI, MOV
+   - Recommended size: < 100MB
+   - Try converting video to MP4 first
 
 3. **Slow processing**
-   - Reduce Max Frames parameter
-   - Increase Frame Step parameter
-   - Use shorter video clips for testing
+   - Reduce Max Frames (300 → 100)
+   - Increase Frame Step (5 → 10)
+   - Use shorter clips for testing
 
-4. **Port already in use**
-   - Stop other Streamlit instances: `Ctrl+C` in terminal
-   - Use different port: `streamlit run app.py --server.port 8502`
+#### **🔗 YouTube Analysis Mode:**
+1. **Download failures**
+   - The enhanced app tries multiple strategies automatically
+   - Check internet connection
+   - Some videos may have restrictions
 
-### Performance Tips
+2. **"Could not extract enough frames"**
+   - Try different YouTube URLs
+   - Some very short videos (< 3 seconds) may not work
+   - Check video quality/encoding
 
-- Start with smaller videos (< 30 seconds) for quick testing
-- Use Frame Step = 10-15 for faster processing on long videos
-- Close other applications to free up system memory during analysis
+3. **Multiprocessing errors (Windows)**
+   - The current version uses improved error handling
+   - Restart the application if issues persist
+
+#### **🌐 Browser Extension Mode:**
+1. **Extension not working**
+   - Ensure API server is running on port 8001
+   - Check `http://localhost:8001` in browser
+   - Reload the extension in Chrome settings
+
+2. **"Connection refused" errors**
+   - Restart API server: `.\start_api_fixed.bat`
+   - Check Windows Firewall settings
+   - Ensure port 8001 is not blocked
+
+3. **Analysis fails on certain platforms**
+   - Extension works best on YouTube, TikTok, Instagram
+   - Some platforms may block video access
+   - Try refreshing the page and retry
+
+### **⚡ Performance Tips**
+
+#### **For All Modes:**
+- Start with shorter videos (< 30 seconds) for quick testing
+- Close memory-intensive applications during analysis
+- Use SSD storage for better I/O performance
+
+#### **Mode-Specific Optimizations:**
+
+**📁 Manual Upload:**
+- Use Frame Step = 10-15 for faster processing
+- Reduce Max Frames for quick tests
+- Convert videos to MP4 for better compatibility
+
+**🔗 YouTube Analysis:**
+- Set analysis duration to 8-12 seconds for balance
+- The app automatically optimizes frame extraction
+- Multiple strategies ensure maximum compatibility
+
+**🌐 Browser Extension:**
+- Keep API server running for instant analysis
+- Extension automatically handles optimization
+- Works best with stable internet connection
+
+## 🔬 **VIDEX Algorithm Details**
+
+### **Enhanced AI Detection Features:**
+- **Noise Artifact Analysis**: Detects high-frequency patterns typical of AI generation
+- **Sharpness Variations**: Identifies unnatural edge consistency changes
+- **Motion Flow Analysis**: Detects temporal inconsistencies in movement
+- **Brightness Flickering**: Identifies frame-to-frame illumination artifacts
+- **Boundary Detection**: Analyzes edge artifacts and compression patterns
+- **Color Consistency**: Measures temporal color space stability
+
+### **Scoring Interpretation:**
+- **< 0.25**: ✅ **Likely Real** (High/Medium Confidence)
+- **0.25 - 0.5**: ⚠️ **Uncertain** (Low Confidence) 
+- **> 0.5**: 🚨 **Likely AI/Fake** (Medium/High Confidence)
+
+### **AI Indicators:**
+- 🔴 **HIGH** scores (> 0.8) in noise/sharpness = Strong AI indicators
+- 🟡 **MEDIUM** scores (0.5-0.8) = Moderate concern
+- 🟢 **LOW** scores (< 0.5) = Natural content patterns
 
 ## Contributing
 
@@ -160,6 +311,32 @@ Contributions are welcome! Please feel free to submit issues, feature requests, 
 
 This project is available for educational and research purposes. Please ensure compliance with applicable laws and regulations when using deepfake detection technology.
 
-## Disclaimer
+## 🎓 **Quick Start Guide**
 
-This tool is designed for educational and research purposes. While VIDEX provides sophisticated analysis, no deepfake detection system is 100% accurate. Always verify results with multiple methods and human expertise for critical applications.
+### **Want to test a video file you have?**
+```bash
+streamlit run app.py
+```
+
+### **Want to analyze a YouTube video?**  
+```bash
+.\run_enhanced_app.bat
+```
+
+### **Want to analyze videos while browsing?**
+```bash
+.\start_api_fixed.bat
+# Then install the Chrome extension from chrome_extension_videx/
+```
+
+## 🛡️ **Disclaimer**
+
+This tool is designed for **educational and research purposes**. While VIDEX provides sophisticated analysis using advanced computer vision techniques, no deepfake detection system is 100% accurate. 
+
+**Important Notes:**
+- Always verify results with multiple methods for critical applications
+- The system is optimized for AI-generated content but may produce false positives/negatives
+- Continuously updated algorithms improve detection of new AI generation methods
+- Results should be interpreted by knowledgeable users who understand the limitations
+
+**Ethical Use:** This tool should be used responsibly to combat misinformation and protect digital authenticity, not to create or spread deceptive content.
