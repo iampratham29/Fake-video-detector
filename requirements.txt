@@ -4,3 +4,7 @@ scikit-image
 pywavelets
 streamlit
 matplotlib
+fastapi
+uvicorn[standard]
+yt-dlp
+pydantic
