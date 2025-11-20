@@ -94,10 +94,6 @@ The VIDEX algorithm analyzes video frames using:
 
 1. **Start the YouTube analysis interface**:
    ```bash
-   .\run_enhanced_app.bat
-   ```
-   *OR manually:*
-   ```bash
    streamlit run autoDownload_app.py
    ```
 
@@ -122,10 +118,7 @@ The VIDEX algorithm analyzes video frames using:
 #### **Installation:**
 
 1. **Start the API server**:
-   ```bash
-   .\start_api_fixed.bat
-   ```
-   *OR manually:*
+   *Do this from 2 different CMDs simultaneously*
    ```bash
    uvicorn api_videx:app --host 0.0.0.0 --port 8001 --reload
    ```
